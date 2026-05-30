@@ -1,0 +1,30 @@
+services:
+  ebay-mcp:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: ["mcp", "--listen", ":8080"]
+    restart: unless-stopped
+    expose:
+      - "8080"
+    environment:
+      EBAY_ENV: ${EBAY_ENV:-production}
+      EBAY_MARKETPLACE: ${EBAY_MARKETPLACE:-EBAY_US}
+      EBAY_CLIENT_ID: ${EBAY_CLIENT_ID}
+      EBAY_CLIENT_SECRET: ${EBAY_CLIENT_SECRET}
+      EBAY_REDIRECT_URI: ${EBAY_REDIRECT_URI}
+      EBAY_SCOPES: ${EBAY_SCOPES:-}
+      EBAY_TOKEN_FILE: /data/ebay-token.json
+      MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN}
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+    volumes:
+      - ebay-data:/data
+    networks:
+      - dokploy-network
+
+volumes:
+  ebay-data:
+
+networks:
+  dokploy-network:
+    external: true

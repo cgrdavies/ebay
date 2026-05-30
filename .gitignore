@@ -1,0 +1,12 @@
+# compiled binary
+/ebay
+
+# local config / secrets — never commit
+.config/
+*.env
+.env
+ebay-token.json
+
+# editor / tooling
+.claude/
+.DS_Store
